@@ -60,8 +60,9 @@ export default function AdminPage() {
             Admin · all images
           </h1>
           <p style={{ color: "var(--va-soft)", margin: "8px 0 0", fontSize: 14, maxWidth: "32rem" }}>
-            Change a card&apos;s brand, or flag it as a loyalty card to pin it to
-            the top of its brand on the wallet. Inactive vouchers are shown here too.
+            Add a category, change a card&apos;s brand, or flag it as a loyalty
+            card to pin it to the top of its brand on the wallet. Inactive
+            vouchers are shown here too.
           </p>
         </div>
 

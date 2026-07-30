@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { AddBrand, type Brand } from "./add-brand";
 
 interface AdminVoucher {
   id: string;
@@ -11,11 +12,6 @@ interface AdminVoucher {
   active: boolean;
   isLoyalty: boolean;
   url: string | null;
-}
-
-interface Brand {
-  id: string;
-  name: string;
 }
 
 export function AdminList() {
@@ -97,15 +93,26 @@ export function AdminList() {
     }
   }
 
-  if (loading)
-    return <p style={{ color: "var(--va-soft)", textAlign: "center" }}>Loading…</p>;
-  if (error)
-    return <p style={{ color: "#b91c1c", fontWeight: 600, textAlign: "center" }}>⚠ {error}</p>;
-  if (items.length === 0)
-    return <p style={{ color: "var(--va-soft)", textAlign: "center" }}>No images yet.</p>;
+  function addBrand(brand: Brand) {
+    setBrands((prev) =>
+      [...prev, brand].sort((a, b) => a.name.localeCompare(b.name)),
+    );
+  }
 
   return (
     <div style={{ display: "grid", gap: 12, width: "100%", maxWidth: "32rem" }}>
+      <AddBrand onAdded={addBrand} />
+
+      {loading && (
+        <p style={{ color: "var(--va-soft)", textAlign: "center" }}>Loading…</p>
+      )}
+      {error && (
+        <p style={{ color: "#b91c1c", fontWeight: 600, textAlign: "center" }}>⚠ {error}</p>
+      )}
+      {!loading && !error && items.length === 0 && (
+        <p style={{ color: "var(--va-soft)", textAlign: "center" }}>No images yet.</p>
+      )}
+
       {items.map((v) => (
         <div
           key={v.id}
