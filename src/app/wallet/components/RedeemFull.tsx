@@ -94,8 +94,9 @@ export function RedeemFull({
         onPointerUp={onPointerEnd}
         onPointerCancel={onPointerEnd}
         style={{
-          position: "absolute",
+          position: "fixed",
           inset: 0,
+          height: "100dvh",
           zIndex: 40,
           background: "#fff",
           display: "flex",
@@ -174,11 +175,14 @@ export function RedeemFull({
         <div
           style={{
             flex: 1,
+            minHeight: 0,
+            minWidth: 0,
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
             overflow: "hidden",
-            padding: 16,
+            // Keep the barcode clear of the balance pill and the button bar.
+            padding: "calc(64px + env(safe-area-inset-top)) 16px calc(170px + env(safe-area-inset-bottom))",
           }}
         >
           {shownUrl ? (
@@ -188,8 +192,8 @@ export function RedeemFull({
               alt={v.brand ?? "voucher"}
               style={
                 rotated
-                  ? { transform: "rotate(90deg)", maxWidth: "100vh", maxHeight: "100vw", display: "block" }
-                  : { maxWidth: "100%", maxHeight: "100%", display: "block", borderRadius: 10 }
+                  ? { transform: "rotate(90deg)", maxWidth: "calc(100dvh - 240px)", maxHeight: "calc(100vw - 32px)", display: "block" }
+                  : { maxWidth: "100%", maxHeight: "100%", objectFit: "contain", display: "block", borderRadius: 10 }
               }
             />
           ) : (
