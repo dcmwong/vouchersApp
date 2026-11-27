@@ -161,6 +161,18 @@ export function AccountMenu({
           <span style={{ flex: 1 }}>Admin</span>
         </a>
 
+        {/* App version */}
+        <div
+          style={{
+            padding: "8px 8px 2px",
+            fontFamily: "var(--va-body)",
+            fontSize: 12,
+            color: "var(--va-soft)",
+          }}
+        >
+          {process.env.NEXT_PUBLIC_APP_VERSION}
+        </div>
+
         {/* Sign out */}
         <button
           onClick={() => signOut({ redirectUrl: "/" })}
